@@ -62,6 +62,11 @@ public final class IsographCommand {
         return Command.SINGLE_SUCCESS;
     }
 
+    private static void normalizeOffsets() {
+        OverlayState.offsetX = Math.floorMod(OverlayState.offsetX, OverlayState.spacingX);
+        OverlayState.offsetZ = Math.floorMod(OverlayState.offsetZ, OverlayState.spacingZ);
+    }
+
     private static void persistMode() {
         ConfigHolder.clientConfig.displayMode = OverlayState.displayMode;
         ConfigHolder.save();
@@ -70,6 +75,7 @@ public final class IsographCommand {
     private static void persistPattern() {
         ConfigHolder.clientConfig.spacingX = OverlayState.spacingX;
         ConfigHolder.clientConfig.spacingZ = OverlayState.spacingZ;
+        normalizeOffsets();
         ConfigHolder.save();
     }
 
@@ -131,12 +137,12 @@ public final class IsographCommand {
 
     private static int showChunks(FabricClientCommandSource source) {
         OverlayState.displayMode = DisplayMode.LINES;
-        ConfigHolder.clientConfig.displayMode = DisplayMode.LINES;
         OverlayState.offsetX = 0;
         OverlayState.offsetZ = 0;
         OverlayState.spacingX = 16;
         OverlayState.spacingZ = 16;
         OverlayState.overlay = true;
+        persistMode();
         persistPattern();
         ClientMessages.send(source, "commands.isograph.preset.chunks", "Overlay showing chunk borders.");
         return Command.SINGLE_SUCCESS;
