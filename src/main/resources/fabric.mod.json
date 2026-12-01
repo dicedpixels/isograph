@@ -1,0 +1,35 @@
+{
+    "schemaVersion": 1,
+    "id": "isograph",
+    "version": "${version}",
+    "name": "Isograph",
+    "description": "Client-side overlay for building.",
+    "authors": [
+        "dicedpixels",
+        "gbl"
+    ],
+    "contact": {
+        "sources": "https://github.com/dicedpixels/isograph/"
+    },
+    "license": "MIT",
+    "icon": "assets/isograph/icon.png",
+    "environment": "client",
+    "entrypoints": {
+        "main": [
+            "xyz.dicedpixels.isograph.Isograph"
+        ],
+        "modmenu": [
+            "xyz.dicedpixels.isograph.ModMenuIntegration"
+        ]
+    },
+    "depends": {
+        "fabricloader": ">=0.20.1",
+        "minecraft": "~26.4-",
+        "java": ">=25",
+        "fabric-api": ">=0.167.1+26.4",
+        "tessel": ">=1.0.0+26.4-pre-2"
+    },
+    "suggests": {
+        "modmenu": ">=22.0.0-alpha.8"
+    }
+}
